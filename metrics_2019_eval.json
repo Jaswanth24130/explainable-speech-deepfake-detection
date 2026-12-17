@@ -1,0 +1,97 @@
+{
+  "dataset": "ASVspoof2019_LA_eval_CM",
+  "seed": 1234,
+  "model": "CQCC-LCNN + 22-feature prosodic MLP fusion",
+  "prosodic_feature_names": [
+    "f0_mean",
+    "f0_std",
+    "f0_min",
+    "f0_max",
+    "f0_median",
+    "f0_range",
+    "f0_skew",
+    "f0_kurtosis",
+    "f0_delta_mean_abs",
+    "f0_delta_std",
+    "voiced_fraction",
+    "energy_mean",
+    "energy_std",
+    "energy_min",
+    "energy_max",
+    "energy_delta_mean_abs",
+    "jitter_proxy",
+    "shimmer_proxy",
+    "duration_sec",
+    "voiced_run_rate",
+    "zcr_mean",
+    "zcr_std"
+  ],
+  "prosodic_scaler_fit": "train split only",
+  "cqcc_parameters": {
+    "sample_rate": 16000,
+    "max_audio_seconds": 4.0,
+    "bins_per_octave": 12,
+    "n_cqt_bins": 108,
+    "fmin": 15.625,
+    "hop_length": 256,
+    "static_coefficients": 20,
+    "static_delta_delta": true
+  },
+  "score_direction": "higher_is_more_bonafide",
+  "threshold_source": "ASVspoof2019_LA_dev_CM_target_spoof_FAR",
+  "target_spoof_far": 0.05,
+  "threshold_used": 5.230846795711841e-07,
+  "dev_spoof_far_at_threshold": 0.04857373519913886,
+  "dev_bonafide_recall_at_target_far": 0.9984301412872841,
+  "dev_eer": 0.007563183011053236,
+  "dev_eer_threshold_diagnostic": 0.0015297638019546866,
+  "dev_metrics_at_selected_threshold": {
+    "accuracy": 0.9562469811624537,
+    "precision_bonafide": 0.7014061207609594,
+    "recall_bonafide": 0.9984301412872841,
+    "f1_bonafide": 0.8239676113360324,
+    "spoof_false_accept_rate": 0.04857373519913886,
+    "bonafide_miss_rate": 0.0015698587127158557,
+    "tn_spoof_rejected": 21213,
+    "fp_spoof_accepted_as_bonafide": 1083,
+    "fn_bonafide_rejected_as_spoof": 4,
+    "tp_bonafide_accepted": 2544,
+    "confusion_matrix_labels_0_spoof_1_bonafide": [
+      [
+        21213,
+        1083
+      ],
+      [
+        4,
+        2544
+      ]
+    ]
+  },
+  "eval_loss": 0.5075635275795808,
+  "accuracy": 0.778050732063394,
+  "precision_bonafide": 0.31725449515905946,
+  "recall_bonafide": 0.9979605710401088,
+  "f1_bonafide": 0.48145354366862353,
+  "spoof_false_accept_rate": 0.24726840111455495,
+  "bonafide_miss_rate": 0.0020394289598912306,
+  "roc_auc_bonafide": 0.9702452863306286,
+  "eer": 0.0893396158208165,
+  "eer_threshold_eval_diagnostic_only": 0.954704999923706,
+  "n_trials": 71237,
+  "n_spoof": 63882,
+  "n_bonafide": 7355,
+  "tn_spoof_rejected": 48086,
+  "fp_spoof_accepted_as_bonafide": 15796,
+  "fn_bonafide_rejected_as_spoof": 15,
+  "tp_bonafide_accepted": 7340,
+  "confusion_matrix_labels_0_spoof_1_bonafide": [
+    [
+      48086,
+      15796
+    ],
+    [
+      15,
+      7340
+    ]
+  ]
+}
